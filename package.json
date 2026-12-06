@@ -1,0 +1,41 @@
+{
+  "name": "@mlabshq/brand-schema",
+  "version": "0.1.0",
+  "description": "The shape of an MLabs product's brand data: the /brand.json manifest each product site serves and the catalog mlabs.ng collects.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": {
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "zod": "^4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MayR-Labs/brand-schema.git"
+  }
+}

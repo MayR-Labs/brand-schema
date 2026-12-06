@@ -1,0 +1,23 @@
+# Publishes to npm when a version tag (v0.1.1, v0.2.0…) is pushed.
+# Uses npm trusted publishing: no token secret. Set it up once on npmjs.com
+# (package → Settings → Trusted publishing → GitHub Actions, this repo, workflow publish.yml).
+name: Publish
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: npm publish --provenance --access public
